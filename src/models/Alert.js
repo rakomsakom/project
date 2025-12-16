@@ -1,6 +1,23 @@
 const pool = require('../config/database');
 
 class Alert {
+  // Перевірити, чи вже є недавній алерт того ж типу (за останні 15 хвилин)
+  static async checkRecentAlert(deviceId, type, debounceMinutes = 15) {
+    try {
+      const result = await pool.query(
+        `SELECT id FROM alerts 
+         WHERE device_id = $1 AND type = $2 
+         AND created_at > NOW() - INTERVAL '${debounceMinutes} minutes'
+         LIMIT 1`,
+        [deviceId, type]
+      );
+      return result.rows.length > 0; // true = алерт існує, false = новий
+    } catch (err) {
+      console.error('Error checking recent alert:', err);
+      return false;
+    }
+  }
+
   // Створити
   static async create(deviceId, type, message) {
     try {

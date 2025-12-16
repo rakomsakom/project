@@ -3,7 +3,6 @@ const bcrypt = require('bcrypt');
 const { v4: uuidv4 } = require('uuid');
 
 class User {
-  // Реєстрація
   static async register(email, password, full_name) {
     try {
       const password_hash = await bcrypt.hash(password, 10);
@@ -19,7 +18,6 @@ class User {
     }
   }
 
-  // Логін
   static async login(email, password) {
     try {
       const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);

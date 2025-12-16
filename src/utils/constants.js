@@ -1,4 +1,4 @@
-// Пороги для алертів
+// трешолди для алертів
 const THRESHOLDS = {
   TEMP_MIN: 16,
   TEMP_MAX: 28,
@@ -8,7 +8,7 @@ const THRESHOLDS = {
   LIGHT_MIN: 100,
 };
 
-// Типи пристроїв
+// девайси
 const DEVICE_TYPES = [
   'temperature_sensor',
   'humidity_sensor',
@@ -18,7 +18,7 @@ const DEVICE_TYPES = [
   'multi_sensor',
 ];
 
-// Типи кімнат
+// руми ? мб афуера і інпут
 const ROOM_TYPES = [
   'living_room',
   'bedroom',
